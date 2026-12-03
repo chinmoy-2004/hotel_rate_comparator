@@ -1,0 +1,19 @@
+{
+  "name": "hotel-rate-comparator",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace @hotel-comparator/api",
+    "dev:web": "npm run dev --workspace @hotel-comparator/web",
+    "worker": "npm run worker --workspace @hotel-comparator/api",
+    "build": "npm run build --workspace @hotel-comparator/api && npm run build --workspace @hotel-comparator/web",
+    "test": "npm test --workspace @hotel-comparator/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
